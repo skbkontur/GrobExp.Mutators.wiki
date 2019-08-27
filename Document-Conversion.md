@@ -33,7 +33,8 @@ public class ExampleConverterCollection : ConverterCollection<Source, Dest>
     {
     }
 
-    protected override void Configure(MutatorsContext context, ConverterConfigurator<Source, Dest> configurator)
+    protected override void Configure(MutatorsContext context, 
+                                      ConverterConfigurator<Source, Dest> configurator)
     {
         configurator.Target(dest => dest.Login)
                     .Set(source => source.Email);
