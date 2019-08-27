@@ -27,19 +27,24 @@ We should create a class derived from the abstract class `ConverterCollection<TS
 ```csharp
 public class ExampleConverterCollection : ConverterCollection<Source, Dest>
 {
-    public UserConverterCollection(IPathFormatterCollection pathFormatterCollection, IStringConverter stringConverter)
+    public UserConverterCollection(IPathFormatterCollection pathFormatterCollection, 
+                                   IStringConverter stringConverter)
         : base(pathFormatterCollection, stringConverter)
     {
     }
 
     protected override void Configure(MutatorsContext context, ConverterConfigurator<Source, Dest> configurator)
     {
-        configurator.Target(dest => dest.Login).Set(source => source.Email);
+        configurator.Target(dest => dest.Login)
+                    .Set(source => source.Email);
 
-        configurator.Target(dest => dest.UserId).Set(source => Guid.Parse(source.UserId));
+        configurator.Target(dest => dest.UserId)
+                    .Set(source => Guid.Parse(source.UserId));
 
-        configurator.Target(dest => dest.Properties.Each().Key).Set(source => source.Properties.Current().Item1);
-        configurator.Target(dest => dest.Properties.Each().Value).Set(source => source.Properties.Current().Item2);
+        configurator.Target(dest => dest.Properties.Each().Key)
+                    .Set(source => source.Properties.Current().Item1);
+        configurator.Target(dest => dest.Properties.Each().Value)
+                    .Set(source => source.Properties.Current().Item2);
     }
 }
 ```
@@ -67,9 +72,12 @@ configurator.If(source => !source.IsLegalEntity)
 `Goto` is a method which helps to get rid of boilerplate code. Instead of writing long and slightly different paths, you can travel to some node of document tree and define conversion rules for subtree of this node.
 
 ```csharp
-var valuesConfigurator = configurator.GoTo(dest => dest.Values.Each(), source => source.Values.Current());
-valuesConfigurator.Target(dest => dest.Key).Set(source => source.Item1);
-valuesConfigurator.Target(dest => dest.Key).Set(source => source.Item2);
+var valuesConfigurator = configurator.GoTo(dest => dest.Values.Each(), 
+                                           source => source.Values.Current());
+valuesConfigurator.Target(dest => dest.Key)
+                  .Set(source => source.Item1);
+valuesConfigurator.Target(dest => dest.Key)
+                  .Set(source => source.Item2);
 ```
 
 `Goto` method returns new `ConverterConfigurator` instance, which "remembered" a path to some node of document tree. All configurator methods called on new instance will take as parameters paths going from corresponding document subtree root. Example above shows how `Properties` conversion can be rewritten using `Goto` method.
