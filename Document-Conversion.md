@@ -82,3 +82,7 @@ valuesConfigurator.Target(dest => dest.Key)
 ```
 
 `Goto` method returns new `ConverterConfigurator` instance, which "remembered" a path to some node of document tree. All configurator methods called on new instance will take as parameters paths going from corresponding document subtree root. Example above shows how `Properties` conversion can be rewritten using `Goto` method.
+
+### More examples
+
+You can find more conversion examples in [converter collections](https://github.com/skbkontur/GrobExp.Mutators/tree/master/Mutators.Tests/FunctionalTests/ConverterCollections) in functional tests.
