@@ -22,7 +22,7 @@ public class Dest
 }
 ```
 
-We should create a class derived from the abstract class `ConverterCollection<TSource, TDest>`, which exposes a public method `GetConverter` that returns `Func<TSource, TDest>` — desired conversion function. Then we are expected to provide implementation for abstract method `Configure`. This method should contain conversion rules, which could be set using `configurator` parameter.
+We should create a class derived from the abstract class `ConverterCollection<TSource, TDest>`, which exposes a public method `GetConverter` that returns `Func<TSource, TDest>` – desired conversion function. Then we are expected to provide implementation for abstract method `Configure`. This method should contain conversion rules, which could be set using `configurator` parameter.
 
 ```csharp
 public class ExampleConverterCollection : ConverterCollection<Source, Dest>
