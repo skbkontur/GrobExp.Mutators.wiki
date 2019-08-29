@@ -87,6 +87,10 @@ valuesConfigurator.Target(dest => dest.Key)
 
 `ConverterConfigurator` also has some handy overloads for `Set` method alongside with other useful methods in [ConverterConfiguratorExtensions](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators/ConverterConfiguratorExtensions.cs).
 
+### TODO: MutatorsContext
+
+TODO
+
 ### More examples
 
 You can find more conversion examples in [converter collections](https://github.com/skbkontur/GrobExp.Mutators/tree/master/Mutators.Tests/FunctionalTests/ConverterCollections) in functional tests.
