@@ -87,6 +87,10 @@ valuesConfigurator.Target(dest => dest.Key)
 
 `ConverterConfigurator` also has some handy overloads for `Set` method alongside with other useful methods in [ConverterConfiguratorExtensions](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators/ConverterConfiguratorExtensions.cs).
 
+### TODO: ConverterCollection constructor parameters.
+
+TODO
+
 ### TODO: MutatorsContext
 
 TODO
