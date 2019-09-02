@@ -1,6 +1,6 @@
 ### Getting started
 
-Mutators library provides convenient way to define document validations. By document we mean a C# class with some fileds/properties that in turn can be classes, structures, arrays or basic language types. For example:
+Mutators library provides a way to define document validations. By document we mean a C# class with some fileds and/or properties that in turn can be classes, structures, arrays or basic language types. For example:
 
 ```csharp
 public class UserData
@@ -51,4 +51,8 @@ public class UserDataConfiguratorCollection : DataConfiguratorCollectionBase<Use
 }
 ```
 
-`DataConfiguratorCollectionBase` exposes the public method `GetMutatorsTree`, which returns `MutatorsTreeBase<TData>` class. Meaning of this class is not of our interest at the moment, it's enough to say that this class is an intermediate representation of the validations we set, and we can obtain validation function from it by calling `GetValidator` method.
+`DataConfiguratorCollectionBase` exposes the public method `GetMutatorsTree`, which returns `MutatorsTreeBase<TData>` class. Meaning of this class is not of our interest at the moment, it's suffice to say that this class is an intermediate representation of the validations we set, and we can obtain a validation function from it by calling `GetValidator` method.
+
+### Validation result
+
+The validation function returned by `GetValidator` method returns value of type `ValidationResultTreeNode`. It follows that the result of a document validation is a tree reflecting the document structure and `GetValidator` returns the root of that tree. Each node of the tree contains result of all validations bound to this node. You don't need to worry about the validation result tree because `ValidationResultTreeNode` implements C# iterator pattern, so you can obtain `IEnumerable<FormattedValidationResult>`. `FormattedValidationResult` has properties `Type`, `Message`, `Path` and other properties with information about executed validations.
