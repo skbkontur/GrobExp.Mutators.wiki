@@ -87,11 +87,17 @@ valuesConfigurator.Target(dest => dest.Key)
 
 `ConverterConfigurator` also has some handy overloads for `Set` method alongside with other useful methods in [ConverterConfiguratorExtensions](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators/ConverterConfiguratorExtensions.cs).
 
-### TODO: ConverterCollection constructor parameters.
+### ConverterCollection constructor parameters.
 
-TODO
+#### PathFormatterCollection parameter
 
-### TODO: MutatorsContext
+`PathFormatterCollection` parameter is irrelevant in context of a simple document conversion, so you can simply pass `new PathFormatterCollection` as the constructor parameter. It's used when some field or property you convert requires preliminary validation (see [TODO: link to validation before conversion]).
+
+#### StringConverter parameter
+
+`StringConverter` parameter is used only for custom fields conversion, so if you don't use custom fields, you can simply pass null to the corresponding constructor parameter.
+
+### MutatorsContext
 
 TODO
 
