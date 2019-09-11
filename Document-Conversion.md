@@ -23,8 +23,8 @@ public class Dest
 ```
 
 We should create a class derived from the abstract class `ConverterCollection<TSource, TDest>`, which exposes a public method `GetConverter` that returns `Func<TSource, TDest>` – desired conversion function.
-Then we are expected to provide implementation for abstract method `Configure`.
-This method should contain conversion rules, which could be set using `configurator` parameter.
+Then we are expected to provide an implementation for abstract method `Configure`.
+This method should contain conversion rules, which could be set using the `configurator` parameter.
 
 ```csharp
 public class ExampleConverterCollection : ConverterCollection<Source, Dest>
@@ -52,14 +52,15 @@ public class ExampleConverterCollection : ConverterCollection<Source, Dest>
 }
 ```
 
-We use configurator's method `Target` to provide a path to a property, to which we want to set a value.
-Method `Set` is used to provide a function returning a value to set.
-`Target` method takes as a parameter a lambda expression with single argument of type `Dest`, while `Set` method takes lambda expression with a parameter of type `Source`.
-Note that `Target` must be called before `Set` method.
+We use the configurator's method `Target` to provide a path to a property, to which we want to set a value.
+The `Set` method is used to provide a function returning a value to set.
+The `Target` method takes as a parameter a lambda expression with a single argument of type `Dest`, while `Set` method takes a lambda expression with a parameter of type `Source`.
+Note that the `Target` must be called before the `Set` method.
 
 ### `If` method
 
-Conversion rule can depend on some condition involving some `TSource` properties. Mutators allow to define such conversions with `If` method:
+A conversion rule can depend on a condition involving some `TSource` properties.
+Mutators allow to define such conversions using the `If` method:
 
 ```csharp
 configurator.If(source => source.IsLegalEntity)
@@ -71,51 +72,55 @@ configurator.If(source => !source.IsLegalEntity)
             .Set(source => source.IndividualEntrepreneurInfo.Inn);
 ```
 
-`If` method takes lambda expression which must return `bool?`.
-Method returns new `ConverterConfigurator` instance that contains information about applied condition.
-All conversions created using this instance will happen if condition is satisfied.
-If `If` method is applied multiple times, conversion will happen if all conditions passed to `If` methods are satisfied.
+The `If` method takes a condition represented by a lambda expression that returns a `bool?` value.
+The method returns a new `ConverterConfigurator` instance that contains information about the applied condition.
+All conversions created using this instance will happen if and only if the condition is satisfied.
+If the `If` method is applied multiple times, a conversion will happen if and only if all conditions passed to called `If` methods are satisfied.
 
 ### `Goto` method
 
-`Goto` is a method which helps to get rid of boilerplate code. Instead of writing long and slightly different paths, you can travel to some node of document tree and define conversion rules for subtree of this node.
+`Goto` is a method which helps to get rid of a boilerplate code.
+Instead of writing long and slightly different paths from the root of the document, you can travel to a node of the document tree and define conversion rules for a subtree of this node.
 
 ```csharp
-var valuesConfigurator = configurator.GoTo(dest => dest.Values.Each(), 
-                                           source => source.Values.Current());
+var valuesConfigurator = configurator.GoTo(dest => dest.Properties.Each(), 
+                                           source => source.Properties.Current());
 valuesConfigurator.Target(dest => dest.Key)
                   .Set(source => source.Item1);
 valuesConfigurator.Target(dest => dest.Key)
                   .Set(source => source.Item2);
 ```
 
-`Goto` method returns new `ConverterConfigurator` instance, which "remembered" a path to some node of document tree. All configurator methods called on new instance will take as parameters paths going from corresponding document subtree root. Example above shows how `Properties` conversion can be rewritten using `Goto` method.
+`Goto` method returns a new `ConverterConfigurator` instance, which "remembered" a path to a node of document tree.
+All configurator methods called on the new instance will take as parameters paths going from the corresponding document subtree root.
+The example above shows how the `Properties` array conversion can be rewritten using the `Goto` method.
 
 ### Other methods
 
-`ConverterConfigurator` also has some handy overloads for `Set` method alongside with other useful methods in [ConverterConfiguratorExtensions](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators/ConverterConfiguratorExtensions.cs).
+The `ConverterConfigurator` class also has some handy overloads for the `Set` method alongside with other useful methods defined in [ConverterConfiguratorExtensions](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators/ConverterConfiguratorExtensions.cs).
 
 ### ConverterCollection constructor parameters.
 
-#### PathFormatterCollection parameter
+##### PathFormatterCollection parameter
 
-`PathFormatterCollection` parameter is irrelevant in context of a simple document conversion, so you can simply pass `new PathFormatterCollection` as the constructor parameter. It's used when some field or property you convert requires preliminary validation (see [TODO: link to validation before conversion]).
+The `PathFormatterCollection` parameter is irrelevant in the context of a simple document conversion, so you can simply pass a `new PathFormatterCollection` as the constructor parameter.
+It is used when a field or a property you convert requires a preliminary validation (see [TODO: link to validation before conversion]).
 
-#### StringConverter parameter
+##### StringConverter parameter
 
-`StringConverter` parameter is used only for custom fields conversion, so if you don't use custom fields, you can simply pass null to the corresponding constructor parameter.
+The `StringConverter` parameter is used only for a custom fields conversion, so if you don't use custom fields, you can simply pass `null` as the corresponding constructor parameter.
 
 ### MutatorsContext
 
-`MutatorsContext` is a parameter of the `Configure` method, which is used to customize a conversion ruleset.
+The `MutatorsContext` is a parameter of the `Configure` method, which is used to customize a conversion ruleset.
 By passing diferent contexts in `GetConverter` method you can get different conversion functions. 
-If you don't use `context` parameter, you can simply pass `MutatorsContext.Empty` to `GetConverter` method. 
+If you don't use the `context` parameter, you can simply pass `MutatorsContext.Empty` to the `GetConverter` method. 
 
-If you intend to customize conversion rules, you should create a class deriving from the `MutatorsContext` class and implement the `GetKey` method, which should return different strings for different contexts.
-You can see usages of [TestConverterContext](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators.Tests/FunctionalTests/TestConverterContext.cs) as an example of this feature.
+If you intend to customize conversion rules, you should create a class deriving from the `MutatorsContext` class and implement the `GetKey` method, which should return different strings for different context values.
+You can see usages of the [TestConverterContext](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators.Tests/FunctionalTests/TestConverterContext.cs) as an example of this feature.
 
-Note that compiling conversion function can take a long time, so the result of a compilation for each different `MutatorsContext` is cached inside a `ConverterCollection` instance.
-All consequent calls of the `GetConverter` method on this instance with the same `context` parameter will return the cached conversion function.
+Note that conversion function compiling can take a long time, so the result of a compilation for each different `MutatorsContext` is cached inside a `ConverterCollection` instance.
+All consequent calls of the `GetConverter` method on this converter collection instance with the same `context` parameter will return the cached conversion function.
 
 ### More examples
 
