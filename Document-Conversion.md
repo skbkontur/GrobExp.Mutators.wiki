@@ -59,8 +59,18 @@ Note that the `Target` must be called before the `Set` method.
 
 ### Array conversion
 
-As you can see in the example above we use the `Each` method to mark the destination array inside the lambda of the `Target` method and we use the `Current` method to mark the source array for the conversion inside the `Set` method.
+As you can see in the example above we use the `Each` method to mark the destination array inside the lambda of the `Target` method and we use the `Current` method inside the `Set` method to mark the source enumerable for the conversion.
 This construction tells us that the *k<sup>th</sup>* item of the destination array will receive a value from the *k<sup>th</sup>* item of the source array.
+These methods are extensions methods that take an `Enumerable<T>` and return a value of `T`, so you can continue to write a path to a property of an arra item.
+They are not invoked during the execution of conversion function, but serve as substitues for corresponding indices of the source array and the destination array.
+
+If you need to convert an array that is inside of an item of another array you simply should call `Each` and `Current` methods after going through each property of an array type.
+For example:
+
+```csharp
+configurator.Target(dest => dest.Users.Each().Properties.Each().Value)
+            .Set(source => source.UserInfos.Each().Values.Each());
+```
 
 ### `If` method
 
