@@ -57,6 +57,11 @@ The `Set` method is used to provide a function returning a value to set.
 The `Target` method takes as a parameter a lambda expression with a single argument of type `Dest`, while `Set` method takes a lambda expression with a parameter of type `Source`.
 Note that the `Target` must be called before the `Set` method.
 
+### Array conversion
+
+As you can see in the example above we use the `Each` method to mark the destination array inside the lambda of the `Target` method and we use the `Current` method to mark the source array for the conversion inside the `Set` method.
+This construction tells us that the *k<sup>th</sup>* item of the destination array will receive a value from the *k<sup>th</sup>* item of the source array.
+
 ### `If` method
 
 A conversion rule can depend on a condition involving some `TSource` properties.
