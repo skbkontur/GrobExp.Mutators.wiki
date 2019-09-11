@@ -69,7 +69,7 @@ For example:
 
 ```csharp
 configurator.Target(dest => dest.Users.Each().Properties.Each().Value)
-            .Set(source => source.UserInfos.Each().Values.Each());
+            .Set(source => source.UserInfos.Current().Values.Current());
 ```
 
 ### `If` method
