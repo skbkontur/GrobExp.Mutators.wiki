@@ -127,15 +127,7 @@ The `StringConverter` parameter is used only for a custom fields conversion, so 
 
 ### MutatorsContext
 
-The `MutatorsContext` is a parameter of the `Configure` method, which is used to customize a conversion ruleset.
-By passing diferent contexts in `GetConverter` method you can get different conversion functions. 
-If you don't use the `context` parameter, you can simply pass `MutatorsContext.Empty` to the `GetConverter` method. 
-
-If you intend to customize conversion rules, you should create a class deriving from the `MutatorsContext` class and implement the `GetKey` method, which should return different strings for different context values.
-You can see usages of the [TestConverterContext](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators.Tests/FunctionalTests/TestConverterContext.cs) as an example of this feature.
-
-Note that conversion function compiling can take a long time, so the result of a compilation for each different `MutatorsContext` is cached inside a `ConverterCollection` instance.
-All consequent calls of the `GetConverter` method on this converter collection instance with the same `context` parameter will return the cached conversion function.
+The `MutatorsContext` is a parameter of the `Configure` method, which is used to customize a conversion ruleset. See more on [MutatorsContext page](https://github.com/skbkontur/GrobExp.Mutators/wiki/MutatorsContext).
 
 ### More examples
 
