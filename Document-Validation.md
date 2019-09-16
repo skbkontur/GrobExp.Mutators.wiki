@@ -113,3 +113,12 @@ This parameter is not required for simple document validation, you can pass `nul
 ##### ConverterCollectionFactory
 
 This parameter is not required for simple document validation, you can pass `null` as the corresponding constructor parameter. See more on [ConverterCollectionFactory] page.
+
+##### PathFormatterCollection
+
+The `IPathFormatterCollection` interface encapsulates a fabric that will be called to obtain the `IPathFormatter`.
+`IPathFormatter` is an abstraction for a class that generates a code which will be executed to build a path to a property under validation.
+
+You can simply pass a `new PathFormatterCollection` instance to the `DataConfiguratorCollection` constructor.
+It will use `SimplePathFormatter` class for any type you validate.
+It concatenates names of properties in a path with dots (.) and uses square brackets to denote array indices ([index]), for example: `UserData.UserGroupIds[2]`.
