@@ -1,7 +1,7 @@
-* [Getting started](https://github.com/skbkontur/GrobExp.Mutators/wiki/Mutators-Documentation)
+* **Getting started**
   * [Document conversion](https://github.com/skbkontur/GrobExp.Mutators/wiki/Document-Conversion)
   * [Document validation](https://github.com/skbkontur/GrobExp.Mutators/wiki/Document-Validation)
   * TODO: Validation migration 
-* [Documentation]()
+* **Documentation**
   * [MutatorsContext](https://github.com/skbkontur/GrobExp.Mutators/wiki/MutatorsContext)
   * TODO: Path formatting
