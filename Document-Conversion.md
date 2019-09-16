@@ -1,4 +1,4 @@
-### Getting started
+## Getting started
 
 Suppose we need to convert the class `Source` to the class `Dest`.
 
