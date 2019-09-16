@@ -45,7 +45,8 @@ public class UserDataConfiguratorCollection : DataConfiguratorCollectionBase<Use
         var contractInfoConfigurator = configurator.GoTo(x => x.ContactInfo);
 
         contractInfoConfigurator.Target(x => x.Email)
-                                .InvalidIf(x => !x.Email.Contains("@"), x => new InvalidEmailText())
+                                .InvalidIf(x => !x.Email.Contains("@"),
+                                           x => new InvalidEmailText())
                                 .RequiredIf(x => string.IsNullOrEmpty(x.Phone));
 
         configurator.Target(x => x.UserGroupIds.Each())
@@ -61,10 +62,7 @@ You can see all available validation methods in the [MutatorsConfiguratorExtensi
 These methods take a lambda expression from `TData` to `bool?` as a `condition` parameter.
 If the condition is satisfied, then the corresponding validation result will have type 'Error', if the condition is not satisfied, then the result will have type 'Ok'. 
 
-### Message parameter
-
-Some validation methods (for example the `InvalidIf` method) require a `message` parameter, which is a lambda expression returning a class inherited from the `MultiLanguageTextBase` class.
-This class is meant to provide a validation message for multiple languages, you can see [ValueMustBeEqualToText](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators/Validators/Texts/ValueMustBeEqualToText.cs) as an example.
+If a target property is absent then no validation result will be produced.
 
 ### How to get a validation function
 
@@ -79,10 +77,39 @@ Each node of the tree contains the result of all validations bound to this node.
 You don't need to worry about the validation result tree because `ValidationResultTreeNode` implements C# iterator pattern, so you can obtain the `IEnumerable<FormattedValidationResult>`.
 The `FormattedValidationResult` class has properties `Type`, `Message`, `Path` and other properties with information about executed validations.
 
-### TODO: Goto method
+### Goto method
 
-### TODO: If method
+`Goto` is a method which helps you get rid of a boilerplate code.
+Instead of writing long and slightly different paths to properties from the root of the document, you can travel to a node of the document tree and define validation rules for the subtree of this node.
+The `Goto` method returns a new `MutatorsConfigurator` instance, which "remembered" a path to a node of the document tree.
+All configurator methods called on the new instance will take as parameters paths going from the corresponding document subtree root.
 
-### TODO: MutatorsContext
+### Array item validation
 
-### TODO: DataConfiguratorCollection constructor parameters.
+Mutators give you ability to set validations for array items (see the last validation in the example above).
+To provide a path to an array item you can use the method `Each` called on an array property.
+It also allows you to use the `Current` method on an array property inside a condition of a validation method, which means that you accessing the same index of the array as the index of the array in the `Target` method (as in the example above).
+
+### Validation message
+
+Some validation methods (for example the `InvalidIf` method) require a `message` parameter, which is a lambda expression returning a class inherited from the `MultiLanguageTextBase` class.
+This class is meant to provide a validation message for multiple languages, you can see [ValueMustBeEqualToText](https://github.com/skbkontur/GrobExp.Mutators/blob/master/Mutators/Validators/Texts/ValueMustBeEqualToText.cs) as an example.
+
+### MutatorsContext
+
+The `MutatorsContext` is a parameter of the `Configure` method, which is used to customize a validation ruleset. See more on [MutatorsContext page](https://github.com/skbkontur/GrobExp.Mutators/wiki/MutatorsContext).
+
+### If method
+
+The `If` method takes a condition (represented by a lambda expression) and returns a new `MutatorsConfigurator` instance which "remembered" this condition. It will be added (using logical 'and') to all conditions of validations that was set using this instance (or instances created from this instance).
+You can use `If` method in case when you need to set multiple validations that have some common part in their conditions. 
+
+### DataConfiguratorCollection constructor parameters
+
+##### DataConfiguratorCollectionFactory
+
+This parameter is not required for simple document validation, you can pass `null` as the corresponding constructor parameter. See more on [DataConfiguratorCollectionFactory] page.
+
+##### ConverterCollectionFactory
+
+This parameter is not required for simple document validation, you can pass `null` as the corresponding constructor parameter. See more on [ConverterCollectionFactory] page.
