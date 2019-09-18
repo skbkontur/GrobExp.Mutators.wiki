@@ -3,5 +3,6 @@
   * [Document validation](https://github.com/skbkontur/GrobExp.Mutators/wiki/Document-Validation)
   * [Path migration](https://github.com/skbkontur/GrobExp.Mutators/wiki/Path-Migration)
 * **Documentation**
+  * [ConverterCollection](https://github.com/skbkontur/GrobExp.Mutators/wiki/Converter-Collection)
   * [MutatorsContext](https://github.com/skbkontur/GrobExp.Mutators/wiki/MutatorsContext)
   * TODO: Path formatting
