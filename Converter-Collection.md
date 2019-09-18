@@ -32,3 +32,5 @@ public class ExampleConverterCollection : ConverterCollection<Source, Dest>
 
 The `ConverterCollection` class exposes the `GetConverter` method which takes [`MutatorsContext`](https://github.com/skbkontur/GrobExp.Mutators/wiki/MutatorsContext) parameter and returns a conversion function of type `Func<TSource, TDest>`.
 A `ConverterCollection` instance caches created conversion functions for each `MutatorsContext` instance.
+
+You can see more examples of converter collections and supported conversion rules in [functional tests](https://github.com/skbkontur/GrobExp.Mutators/tree/master/Mutators.Tests/FunctionalTests/ConverterCollections).

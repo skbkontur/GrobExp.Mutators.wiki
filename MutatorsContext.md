@@ -1,6 +1,6 @@
 ### MutatorsContext
 
-`MutatorsContext` is a type of the `context` parameter of the `Configure` method in the `ConverterCollection` class and in the `DataConfiguratorCollection` class
+`MutatorsContext` is a type of the `context` parameter of the `Configure` method in the [`ConverterCollection`](https://github.com/skbkontur/GrobExp.Mutators/wiki/Converter-Collection) class and in the `DataConfiguratorCollection` class
 It is used to customize a conversion/validation ruleset.
 
 By passing diferent contexts to the `GetConverter` method of the `ConverterCollection` class or to the `GetMutatorsTree` method of the `DataConfiguratorCollection` class you can get different conversion/validation functions. 
