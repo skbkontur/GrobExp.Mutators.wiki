@@ -1,5 +1,3 @@
-## Path migration
-
 Path migration is one of additional features of Mutators connected with [document validation](https://github.com/skbkontur/GrobExp.Mutators/wiki/Document-Validation) and [document conversion](https://github.com/skbkontur/GrobExp.Mutators/wiki/Document-Conversion).
 It is highy recommended to make yourself familiar with these topics before proceeding with path migration.
 

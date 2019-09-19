@@ -1,5 +1,3 @@
-### ConverterCollection
-
 `ConverterCollection` is an abstract generic class designed to contain conversion ruleset in the implementation of it's abstract `Configure` method.
 Generic parameters of the `ConverterCollection<TSource, TDest>` represent a source document of the conversion and a destination document.
 Example:
