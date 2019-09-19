@@ -4,5 +4,5 @@
   * [Path migration](https://github.com/skbkontur/GrobExp.Mutators/wiki/Path-Migration)
 * **Documentation**
   * [ConverterCollection](https://github.com/skbkontur/GrobExp.Mutators/wiki/Converter-Collection)
+  * [ConverterConfigurator](https://github.com/skbkontur/GrobExp.Mutators/wiki/Converter-Configurator)
   * [MutatorsContext](https://github.com/skbkontur/GrobExp.Mutators/wiki/MutatorsContext)
-  * TODO: Path formatting
